@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organic Pallets | Place Order</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">Organic Pallets</div>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/services.html">Services</a>
+        <a href="/contacts.html">Contacts</a>
+        <a href="/auth.html" id="nav-login-btn">Account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero small">
+      <h1>Place Your Order</h1>
+      <p>Configure your organic pallets and submit your request.</p>
+    </section>
+
+    <section style="max-width: 600px; margin: 0 auto;">
+      <div class="card">
+        <form id="order-form" class="form">
+          <h3 style="margin-top:0; color:var(--primary);">Service Details</h3>
+          <label>Service / Pallet Type
+            <select id="service-type" name="type" required style="padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1;">
+              <option value="standard">Standard Organic Pallet</option>
+              <option value="euro">Euro-style Bio-pallet</option>
+              <option value="custom">Custom Design Request</option>
+              <option value="repair">Repair & Refurbish</option>
+              <option value="recovery">Recovery & Recycling</option>
+            </select>
+          </label>
+          
+          <div class="grid two" style="gap:12px;">
+            <label>Quantity
+              <input type="number" name="quantity" min="1" value="10" required>
+            </label>
+            <label>Requested Date
+              <input type="date" name="deliveryDate" required>
+            </label>
+          </div>
+
+          <label>Additional Notes
+            <textarea name="notes" rows="2" placeholder="Any special requirements?"></textarea>
+          </label>
+
+          <h3 style="margin-top:16px; color:var(--primary); border-top: 1px solid var(--card-border); padding-top:16px;">Contact Profile</h3>
+          <div class="grid two" style="gap:12px;">
+            <label>Full Name
+              <input type="text" name="fullName" placeholder="John Doe">
+            </label>
+            <label>Company
+              <input type="text" name="companyName" placeholder="Eco Logistics Ltd">
+            </label>
+          </div>
+          <div class="grid two" style="gap:12px;">
+            <label>Phone
+              <input type="tel" name="phone" placeholder="0888 123 456">
+            </label>
+            <label>Delivery Address
+              <input type="text" name="address" placeholder="123 Greenway Rd">
+            </label>
+          </div>
+
+          <button type="submit" class="form button" style="margin-top:16px;">Submit Request</button>
+        </form>
+        <div id="order-status" class="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Organic Pallets</p>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script>
+    // Real order submission logic
+    const orderForm = document.getElementById('order-form');
+    const orderStatus = document.getElementById('order-status');
+
+    orderForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      orderStatus.textContent = 'Processing order...';
+      orderStatus.style.color = 'var(--primary)';
+      
+      const formData = new FormData(orderForm);
+      const payload = {
+        type: formData.get('type'),
+        quantity: formData.get('quantity'),
+        deliveryDate: formData.get('deliveryDate'),
+        notes: formData.get('notes'),
+        fullName: formData.get('fullName'),
+        companyName: formData.get('companyName'),
+        phone: formData.get('phone'),
+        address: formData.get('address')
+      };
+
+      try {
+        const response = await fetch('/api/orders', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          orderStatus.textContent = 'Order submitted successfully! We will contact you soon.';
+          orderStatus.style.color = '#15803d'; // Forest green
+          orderForm.reset();
+        } else {
+          orderStatus.textContent = result.error || 'Failed to submit order. Please try again.';
+          orderStatus.style.color = '#92400e'; // Warning brown
+        }
+      } catch (err) {
+        console.error('Order error:', err);
+        orderStatus.textContent = 'Network error. Please check your connection.';
+        orderStatus.style.color = '#b45309';
+      }
+    });
+
+    // Check auth on load - if not logged in, redirect to auth
+    (async () => {
+      try {
+        const r = await fetch('/api/me');
+        if (!r.ok) {
+          window.location.href = '/auth.html';
+          return;
+        }
+
+        // Set pre-selected type from URL
+        const params = new URLSearchParams(window.location.search);
+        const preType = params.get('type');
+        if (preType) {
+          const select = document.getElementById('service-type');
+          if (select) select.value = preType;
+        }
+
+        // Pre-fill profile if available
+        const profileR = await fetch('/api/client-profile');
+        if (profileR.ok) {
+          const profile = await profileR.json();
+          if (profile) {
+            if (profile.full_name) orderForm.querySelector('[name="fullName"]').value = profile.full_name;
+            if (profile.company_name) orderForm.querySelector('[name="companyName"]').value = profile.company_name;
+            if (profile.phone) orderForm.querySelector('[name="phone"]').value = profile.phone;
+            if (profile.address) orderForm.querySelector('[name="address"]').value = profile.address;
+          }
+        }
+      } catch (e) {
+        console.error('Auth/Profile load error', e);
+      }
+    })();
+  </script>
+</body>
+</html>

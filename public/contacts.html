@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organic Pallets | Contacts</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">Organic Pallets</div>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/services.html">Services</a>
+        <a href="/contacts.html" class="active">Contacts</a>
+        <a href="/auth.html" id="nav-login-btn">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero small">
+      <h1>Contacts</h1>
+      <p>Reach out for quotes, partnerships, or support.</p>
+    </section>
+
+    <section class="grid two">
+      <div class="card">
+        <h2>Contact Details</h2>
+        <p>Email: hello@organicpallets.example</p>
+        <p>Phone: +1 (555) 012-3456</p>
+        <p>Address: 123 Greenway Rd, Springfield</p>
+      </div>
+      <div class="card">
+        <h2>Send a Message</h2>
+        <form id="contact-form" class="form">
+          <label>Name
+            <input type="text" name="name" required>
+          </label>
+          <label>Email
+            <input type="email" name="email" required>
+          </label>
+          <label>Message
+            <textarea name="message" required rows="4"></textarea>
+          </label>
+          <button type="submit">Send</button>
+        </form>
+        <div id="contact-status" class="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Organic Pallets</p>
+    </div>
+  </footer>
+  <script src="/js/main.js"></script>
+  <script>
+    const form = document.getElementById('contact-form')
+    const statusEl = document.getElementById('contact-status')
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      statusEl.textContent = 'Sending...'
+
+      const formData = new FormData(form)
+      const data = Object.fromEntries(formData.entries())
+
+      try {
+        const response = await fetch('/api/contacts', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(data)
+        })
+
+        const result = await response.json()
+
+        if (response.ok) {
+          statusEl.textContent = result.message
+          form.reset()
+        } else {
+          statusEl.textContent = result.message || 'An error occurred.'
+        }
+      } catch (error) {
+        console.error('Contact form error:', error)
+        statusEl.textContent = 'Could not send message. Please try again.'
+      }
+    })
+  </script>
+</body>
+</html>

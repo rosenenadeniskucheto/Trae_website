@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organic Pallets | Home</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">Organic Pallets</div>
+      <nav>
+        <a href="/" class="active">Home</a>
+        <a href="/services.html">Services</a>
+        <a href="/contacts.html">Contacts</a>
+        <a href="/auth.html" id="nav-login-btn">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Sustainable Organic Pallets</h1>
+      <p>Eco-friendly pallets crafted from responsibly sourced materials.</p>
+      <div style="margin-top: 24px;">
+        <button id="order-now-btn" class="form button" style="padding: 14px 28px; font-size: 1.1rem;">Order Now</button>
+        <div id="order-msg" class="status" style="display: inline-block; margin-left: 12px; vertical-align: middle;"></div>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <div class="card">
+        <h2>Impact Overview</h2>
+        <canvas id="palletChart" height="220"></canvas>
+      </div>
+      <div class="card">
+        <h2>Sales Per Year</h2>
+        <canvas id="salesChart" height="220"></canvas>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <div class="card">
+        <h2>Why Organic?</h2>
+        <p>Our pallets are 100% biodegradable and sourced from sustainable forests. By choosing organic, you're reducing your carbon footprint and supporting circular economy practices.</p>
+        <ul style="text-align: left; display: inline-block;">
+          <li>Chemical-free heat treatment</li>
+          <li>Zero-waste manufacturing</li>
+          <li>Fully recyclable at end-of-life</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Organic Pallets</p>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/graph.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

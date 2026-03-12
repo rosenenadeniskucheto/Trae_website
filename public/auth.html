@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organic Pallets | Account</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">Organic Pallets</div>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/services.html">Services</a>
+        <a href="/contacts.html">Contacts</a>
+        <a href="/auth.html" id="nav-login-btn" class="active">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero small">
+      <h1 id="auth-title">Welcome Back</h1>
+      <p>Log in or create an account to start ordering.</p>
+    </section>
+
+    <section style="max-width: 400px; margin: 0 auto;">
+      <div class="card auth">
+        <div class="tabs">
+          <button id="tab-login" class="tab active">Login</button>
+          <button id="tab-register" class="tab">Register</button>
+        </div>
+        
+        <form id="login-form" class="form">
+          <label>Email
+            <input type="email" name="email" required>
+          </label>
+          <label>Password
+            <input type="password" name="password" required>
+          </label>
+          <button type="submit">Login</button>
+        </form>
+
+        <form id="register-form" class="form hidden">
+          <label>Username
+            <input type="text" name="username" required>
+          </label>
+          <label>Email
+            <input type="email" name="email" required>
+          </label>
+          <label>Password
+            <input type="password" name="password" required minlength="6">
+          </label>
+          <button type="submit">Create Account</button>
+        </form>
+
+        <div id="auth-status" class="status"></div>
+
+        <div id="me-panel" class="hidden">
+          <p id="me-text"></p>
+          <button id="logout-btn" class="form button" style="background: var(--accent);">Logout</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Organic Pallets</p>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
